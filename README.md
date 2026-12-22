@@ -13,6 +13,19 @@ This repository contains Python code to detect faces on Steam store/library imag
 NB: In order to try and adjust parameters, I suggest that you experiment with [`benchmark_face_detection.ipynb`][colab-notebook-benchmark].
 [![Open In Colab][colab-badge]][colab-notebook-benchmark]
 
+## Installation
+
+The notebooks are designed to run on Google Colab (a GPU is recommended, but not required: the code falls back to CPU when CUDA is unavailable).
+
+To run them locally instead, install the pinned dependencies:
+
+```bash
+pip install -r requirements.txt
+pip install --no-deps retinaface-pytorch==0.0.8
+```
+
+NB: `torch` is pinned below 2.6 because `torch>=2.6` defaults to `weights_only=True`, which cannot load the legacy-format model checkpoints published by `face-alignment` and `facexlib`. `face-alignment` is pinned to 1.4.1 because 1.5.0 cannot load its own 2DFAN weights, and `retinaface-pytorch` 0.0.8 pins `torch==1.9.0` (unavailable for recent Python versions), hence the `--no-deps` install.
+
 ## Data
 
 The dataset consists of 14k vertical images, resized from 300x450 to 256x256 resolution, used by the Steam library.
