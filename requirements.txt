@@ -1,0 +1,31 @@
+# Face detectors
+# NB: face-alignment is pinned to 1.4.1 because 1.5.0 passes weights_only=True
+# when loading its own (legacy-format) 2DFAN weights, which fails on every
+# torch version.
+face-alignment==1.4.1
+dlib==20.0.1
+facexlib==0.3.0
+
+# Deep learning backend, pinned below 2.6: torch>=2.6 defaults to
+# weights_only=True, which cannot load the legacy-format checkpoints
+# published by face-alignment and facexlib.
+# For CPU-only machines, install torch from https://download.pytorch.org/whl/cpu
+torch==2.5.1
+torchvision==0.20.1
+
+# Image I/O, plotting and utilities
+mediapy==1.2.7
+albumentations
+matplotlib
+opencv-python
+scikit-image
+scipy
+gdown
+jupyter
+
+# NB: retinaface-pytorch==0.0.8 pins torch==1.9.0 and albumentations==1.0.0,
+# which are not available for Python >= 3.10. Install it separately, without
+# dependency resolution (verified with torch 2.5.1):
+#     pip install --no-deps retinaface-pytorch==0.0.8
+#
+# NB: on Google Colab, the notebooks additionally install Google-Colab-Transfer.
